@@ -1,0 +1,158 @@
+<div align="center">
+
+<img src="assets/logo.png" width="160" alt="Logo do TurBoy2">
+
+# 🚀 TurBoy2
+
+### O gerenciador de downloads mais completo para Linux — vídeos, canais e playlists inteiros, MP3 e sites completos
+
+![Versão](https://img.shields.io/badge/vers%C3%A3o-77-00bcd4?style=for-the-badge)
+![Python](https://img.shields.io/badge/python-3.10%2B-9c27b1?style=for-the-badge&logo=python&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-only-ff9800?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-099981?style=for-the-badge)
+![Feito com Claude Code](https://img.shields.io/badge/feito%20com-Claude%20Code-f23645?style=for-the-badge)
+
+[🇺🇸 English](README.md) · **🇧🇷 Português**
+
+[IMAGEM: banner / destaque — print do menu principal do TurBoy2 no terminal (moldura ciano, grupos roxos, valores laranja), ~1280x640]
+
+</div>
+
+---
+
+## 🆕 O que é isto?
+
+**O TurBoy2 é a nova versão do TurBoy — reescrito em Python, feito especificamente para Linux (Ubuntu) e criado com a ajuda do [Claude Code](https://claude.com/claude-code).** 🤖
+
+> 🔵 yt-dlp + ffmpeg + wget por baixo, dentro de um menu simples que faz o trabalho difícil por você: **sem bloqueios, sem arquivos corrompidos, sem precisar ficar vigiando.**
+
+---
+
+## 💡 Por que eu criei
+
+Testei todos os gerenciadores de download que existem. Nenhum atendia as minhas expectativas: vinham **incompletos, difíceis de usar**, e os melhores do mercado eram **pagos — e mesmo assim não entregavam**. Então fiz o que eu queria. 💪
+
+---
+
+## 🏆 Sem dúvida, e de longe, o gerenciador de downloads mais completo já construído
+
+Veja o que diferencia o TurBoy2:
+
+| | Recurso | Por que importa |
+|---|---|---|
+| 🛡️ | **Sistema anti-bloqueio** | Feito para baixar **canais e playlists inteiros** sem ser barrado ou interrompido pelos servidores |
+| 🧬 | **Sistema anti-corrupção** | Checagem completa de integridade em cada arquivo + **ext4** + **.mkv** = a combinação mais segura para a sua biblioteca |
+| 🎞️ | **Sempre a melhor qualidade** | Escolhe a **maior taxa de bits** dentro do seu limite de resolução/FPS (até 8K) |
+| 🔁 | **Re-downloads inteligentes** | Corrige arquivos quebrados e busca **vídeos novos** dos seus canais/playlists |
+| 🔊 | **Normalização de volume automática** | A conversão para MP3 já sai normalizada (EBU R128) |
+| 🌍 | **Várias trilhas de áudio em UM arquivo** | Trilha original + dublagens em vários idiomas, tudo dentro de um único `.mkv` |
+| 💬 | **Legendas no mesmo arquivo** | Escolha os idiomas — embutidas no `.mkv`, sem `.srt` solto |
+| 🖼️ | **Capas oficiais** | Baixadas da plataforma e mostradas no gerenciador de arquivos |
+| 🌐 | **Sites inteiros** | Baixa sites completos com checagem de integridade |
+| 🔄 | **Conversor** | Vídeo → `.mkv`, áudio → `.mp3` |
+
+[IMAGEM: print (sem GIF) — o painel durante o download de um canal (barras de progresso por etapa, resumo ✅ OK / 🟠 INCOMPLETO / ❌ ERRO)]
+
+---
+
+## 🛡️ Anti-bloqueio (o pilar do projeto)
+
+Baixar centenas de vídeos costuma te bloquear. O TurBoy2 foi desenhado para que isso não aconteça:
+
+- 🔵 **Impersonate de navegador** (Chrome/Edge/Safari), geo-bypass, suporte a proxy, **PO Token** e solver de JS (Deno) — baixados e atualizados automaticamente
+- 🟣 **Pausas aleatórias** entre arquivos, páginas e requisições (padrão 5–10 s)
+- 🟠 **Retentativas inteligentes** — erros permanentes (privado/removido) não são repetidos; a espera dobra entre tentativas (teto de 120 s)
+- 🔴 **Detecção de bloqueio** (HTTP 429, limite de sessão, "não é um robô") → o lote **para com segurança**, o resto fica `pendente` e você retoma depois sem perder nada
+- 🟢 **Teto de downloads por hora** opcional
+
+## 🧬 Anti-corrupção
+
+- ✅ Vídeos são **remuxados para `.mkv` sem recodificar** (sem perda de qualidade)
+- ✅ Após cada download o **arquivo inteiro é decodificado** pelo ffmpeg para pegar truncamento e quadros quebrados — mais checagem de duração e **checksum SHA-256** para verificações futuras
+- ✅ Resquícios (`.part`, fragmentos) são limpos automaticamente; itens corrompidos são **baixados de novo**
+- ✅ **Por que Ubuntu?** ext4 (com journaling) + Matroska (contêiner muito resiliente) + ferramentas nativas do Linux formam a configuração mais confiável contra arquivos corrompidos
+
+## 🔁 Downloads, re-downloads e atualizações
+
+Aperte `Enter` sem digitar link e o TurBoy2:
+
+1. 🔍 Confere os logs com os arquivos no disco
+2. 🩹 Baixa de novo os itens **ausentes, com erro ou corrompidos**
+3. 🆕 Procura **vídeos novos** nos canais, playlists e sites que você já baixou
+4. ⬇️ Baixa só o que falta, com a sua configuração atual
+
+O status de cada item é sempre claro: ✅ **OK** · 🟠 **INCOMPLETO** (a qualidade pedida não existe — nada é rebaixado em silêncio) · ❌ **ERRO**
+
+## 🎧 Áudio, dublagens e legendas
+
+- 🟢 **MP3**: 320 kbps por padrão, volume **normalizado automaticamente**
+- 🟣 **30 idiomas de dublagem** (dublagem automática do YouTube) no mesmo `.mkv`, cada trilha com o seu idioma, a original sempre primeira
+- 🔵 **Legendas** (manual + automática no idioma do vídeo) embutidas como SRT dentro do `.mkv`
+
+```text
+Exemplo: digite  1a 3a 1s   →  trilhas de áudio 1 e 3 + legenda 1
+```
+
+[IMAGEM: print — tela "Trilhas De Áudio" com a lista de idiomas e alguns marcados]
+
+## 🌍 Idiomas do aplicativo
+
+🇺🇸 English (padrão) · 🇧🇷 Português (Brasil) — troque em **Configurações → Idioma**.
+
+---
+
+## ⚡ Instalação
+
+> 📦 **Pacote .deb:** em breve, junto com a primeira release no GitHub.
+
+**A partir do código-fonte (Ubuntu 22.04+):**
+
+```bash
+git clone https://github.com/YOUR_USER/TurBoy2.git
+cd TurBoy2
+python3 main.py
+```
+
+**Primeira execução:** o TurBoy2 instala e atualiza tudo o que precisa (ffmpeg, wget, yt-dlp, Deno, PO Token…) e cria o comando global. As atualizações são checadas no máximo 1 vez a cada 24 h.
+
+**Depois, de qualquer lugar no terminal:**
+
+```bash
+turboy2
+```
+
+…ou clique no ícone **TurBoy2** no menu de aplicativos do Ubuntu. 🖱️
+
+[IMAGEM: print — menu de aplicativos do Ubuntu mostrando o ícone do TurBoy2]
+
+---
+
+## 🎮 Menu simples
+
+```text
+[1] 🔗 Baixar URL
+[2] 📋 Baixar Lista De URLs (.txt)
+[3] 🔀 Download │ Converter
+[4] 🛠️ Configurações
+[5] 📦 Gerenciamento E Instalações
+[X] 🚪 Sair
+```
+
+Cole um link (vídeo, canal, playlist ou site) e aperte `Enter`. Só isso.
+
+---
+
+## ⚠️ Avisos honestos
+
+- 🎯 Foquei **muito mais nos downloads de vídeo**, um pouco em **MP3 + normalização de volume**. **Conversor** e **download de sites** eu *não* cheguei a testar a fundo — se tiver problemas, por favor [abra uma issue](../../issues). 🙏
+- 🇧🇷 A opção em português existe porque **eu sou brasileiro**. Quer o seu idioma? Adicione, ou modifique o TurBoy2 como quiser — é **código aberto** e você pode usar o **Claude Code** para isso, como eu fiz. 🤝
+- ⏳ Mesmo com o Claude Code, o TurBoy2 levou cerca de **6 meses** de correções de bugs, melhorias e novas ideias para chegar à excelência — esta é a **versão 77**.
+- ⚖️ Use o TurBoy2 para conteúdo que você tem direito de baixar e respeite os termos de cada plataforma e as leis de direitos autorais. A responsabilidade pelo que baixar é sua.
+
+## 🙏 Créditos
+
+Criado por um desenvolvedor brasileiro com a ajuda do **[Claude Code](https://claude.com/claude-code)** (Anthropic) — e movido pelo incrível trabalho open source do **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**, do **[FFmpeg](https://ffmpeg.org/)** e do **[GNU Wget](https://www.gnu.org/software/wget/)**.
+
+## 📄 Licença
+
+[MIT](LICENSE) — livre para usar, modificar e compartilhar. ⭐ **Se o TurBoy2 te ajudou, deixe uma estrela!**
