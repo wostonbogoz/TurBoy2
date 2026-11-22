@@ -1,0 +1,9 @@
+yt-dlp[default]>=2026.8.19
+requests>=2.31.0
+colorama>=0.4.6
+wcwidth>=0.2.13   # largura correta de emojis nas colunas/barras (sem ele há um cálculo próprio)
+
+# Opcionais — o TurBoy2 tenta instalar/baixar sozinho em "Gerenciamento > Dependências"
+# e funciona normalmente sem eles (só perde recursos específicos):
+#   curl_cffi   -> impersonate de navegador (anti-bloqueio)
+#   bgutil-pot  -> PO Token do YouTube (binário Rust, baixado automaticamente — sem Docker/Node.js)
