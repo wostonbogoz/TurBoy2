@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# Remove os .pyc gerados no postinst (não pertencem ao pacote). Os dados do usuário (~/.config/turboy2 etc.) ficam.
+if [ "$1" = "remove" ] || [ "$1" = "upgrade" ] || [ "$1" = "deconfigure" ]; then
+    find /usr/lib/turboy2 -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+fi
+exit 0

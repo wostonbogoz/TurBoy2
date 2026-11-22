@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=TurBoy2
+GenericName=Download Bot
+GenericName[pt_BR]=Robô de Download
+Comment=Download videos, audio and whole websites
+Comment[pt_BR]=Baixa vídeos, áudios e sites inteiros
+Exec=turboy2
+Icon=turboy2
+Terminal=true
+Categories=Network;FileTransfer;AudioVideo;
+Keywords=download;video;audio;youtube;yt-dlp;site;mirror;
+StartupNotify=false
