@@ -14,7 +14,7 @@
 
 [🇺🇸 English](README.md) · **🇧🇷 Português**
 
-![TurBoy2 menu](assets/menu-1280x640.png)
+![TurBoy2 Menu](assets/menu.png)
 
 </div>
 
@@ -51,7 +51,9 @@ Veja o que diferencia o TurBoy2:
 | 🌐 | **Sites inteiros** | Baixa sites completos com checagem de integridade |
 | 🔄 | **Conversor** | Vídeo → `.mkv`, áudio → `.mp3` |
 
-[IMAGEM: print (sem GIF) — o painel durante o download de um canal (barras de progresso por etapa, resumo ✅ OK / 🟠 INCOMPLETO / ❌ ERRO)]
+![TurBoy2 Download Progress 0](assets/download-progress-0.png)
+![TurBoy2 Download Progress 1](assets/download-progress-1.png)
+![TurBoy2 Download Progress Complete](assets/download-progress-complete.png)
 
 ---
 
