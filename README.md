@@ -1,127 +1,158 @@
-# TurBoy2
+<div align="center">
 
-Bot de download (vídeo/áudio/site) em Python.
-Roda somente no Linux (Ubuntu).
+<img src="assets/logo.png" width="160" alt="TurBoy2 logo">
 
-## Instalação (.deb — Ubuntu e derivados)
+# 🚀 TurBoy2
 
-```bash
-sudo apt install ./turboy2_77_all.deb     # resolve ffmpeg, wget, python3-venv sozinho
-turboy2                                   # ou abra "TurBoy2" no menu de aplicativos
+### The most complete download manager for Linux — videos, whole channels, playlists, MP3 and entire websites
+
+![Version](https://img.shields.io/badge/version-77-00bcd4?style=for-the-badge)
+![Python](https://img.shields.io/badge/python-3.10%2B-9c27b1?style=for-the-badge&logo=python&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-only-ff9800?style=for-the-badge&logo=ubuntu&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-099981?style=for-the-badge)
+![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-f23645?style=for-the-badge)
+
+**🇺🇸 English** · [🇧🇷 Português](README.pt-BR.md)
+
+![TurBoy2 menu](assets/menu-1280x640.png)
+
+</div>
+
+---
+
+## 🆕 What is this?
+
+**TurBoy2 is the new version of TurBoy — rewritten in Python, made specifically for Linux (Ubuntu), and built with the help of [Claude Code](https://claude.com/claude-code).** 🤖
+
+> 🔵 yt-dlp + ffmpeg + wget under the hood, wrapped in a simple menu that does the hard parts for you: **no blocks, no corrupted files, no babysitting.**
+
+---
+
+## 💡 Why I built it
+
+I tried every download manager out there. None met my expectations: they were **incomplete, hard to use**, and the best ones on the market were **paid — and still didn't deliver**. So I built the one I wanted. 💪
+
+---
+
+## 🏆 The most complete download manager ever built
+
+By far. Here is what sets TurBoy2 apart:
+
+| | Feature | Why it matters |
+|---|---|---|
+| 🛡️ | **Anti-block system** | Built to download **entire channels and playlists** without being blocked or interrupted by the servers |
+| 🧬 | **Anti-corruption system** | Full integrity check on every file + **ext4** + **.mkv** = the safest combo for your library |
+| 🎞️ | **Best quality, always** | Picks the **highest bitrate** inside your resolution/FPS cap (up to 8K) |
+| 🔁 | **Smart re-downloads** | Fixes broken files and fetches **new videos** from your channels/playlists |
+| 🔊 | **Auto volume normalization** | MP3 conversion is normalized automatically (EBU R128) |
+| 🌍 | **Multi-audio in ONE file** | Original track + dubbed tracks in many languages, all inside a single `.mkv` |
+| 💬 | **Subtitles in the same file** | Pick the languages — embedded in the `.mkv`, no loose `.srt` |
+| 🖼️ | **Official covers** | Downloaded from the platform and shown in your file manager |
+| 🌐 | **Whole websites** | Mirror full sites with integrity checks |
+| 🔄 | **Converter** | Video → `.mkv`, audio → `.mp3` |
+
+[IMAGE: GIF-free screenshot — the dashboard during a channel download (progress bars per stage, ✅ OK / 🟠 INCOMPLETE / ❌ ERROR summary)]
+
+---
+
+## 🛡️ Anti-block (the pillar of the project)
+
+Downloading hundreds of videos usually gets you blocked. TurBoy2 is designed so it doesn't:
+
+- 🔵 **Browser impersonation** (Chrome/Edge/Safari), geo-bypass, proxy support, **PO Token** and JS solver (Deno) — fetched and updated automatically
+- 🟣 **Randomized pauses** between files, pages and requests (default 5–10 s)
+- 🟠 **Smart retries** — permanent errors (private/removed) aren't retried; waits double between attempts (cap 120 s)
+- 🔴 **Block detection** (HTTP 429, session limit, "not a bot") → the batch **stops safely**, the rest stays `pending`, and you resume later with no loss
+- 🟢 Optional **downloads-per-hour cap**
+
+## 🧬 Anti-corruption
+
+- ✅ Videos are **remuxed to `.mkv` without re-encoding** (no quality loss)
+- ✅ After each download the **whole file is decoded** by ffmpeg to catch truncation and broken frames — plus duration check and **SHA-256** checksum for future verification
+- ✅ Leftovers (`.part`, fragments) are cleaned automatically; corrupted items are **re-downloaded**
+- ✅ **Why Ubuntu?** ext4 (journaling) + Matroska (very resilient container) + a Linux-native toolchain make the most reliable setup against corrupted files
+
+## 🔁 Downloads, re-downloads and updates
+
+Press `Enter` with no link and TurBoy2:
+
+1. 🔍 Checks your logs against the files on disk
+2. 🩹 Re-downloads **missing, failed or corrupted** items
+3. 🆕 Looks for **new videos** in the channels, playlists and sites you already downloaded
+4. ⬇️ Downloads only what's missing, with your current settings
+
+Item status is always clear: ✅ **OK** · 🟠 **INCOMPLETE** (the quality you asked for doesn't exist — nothing is downgraded silently) · ❌ **ERROR**
+
+## 🎧 Audio, dubs and subtitles
+
+- 🟢 **MP3**: 320 kbps by default, volume **normalized automatically**
+- 🟣 **30 dubbed languages** (YouTube auto-dub) in the same `.mkv`, each track tagged by language, original always first
+- 🔵 **Subtitles** (manual + auto in the video's language) embedded as SRT inside the `.mkv`
+
+```text
+Example: type  1a 3a 1s   →  audio tracks 1 and 3 + subtitle 1
 ```
 
-Remover: `sudo apt remove turboy2` (seus dados em `~/.config/turboy2` e `~/.local/share/turboy2` ficam). Gerar o pacote: `packaging/build_deb.sh <versão>` (dados do pacote em `packaging/project.conf`).
+[IMAGE: screenshot — the "Audio Tracks" screen with the language list and a few marked]
 
-## Onde ficam os dados (padrão XDG — o código é somente leitura)
+## 🌍 Languages of the app
 
-| Pasta | Conteúdo |
-|---|---|
-| `~/.config/turboy2` | `turboy2-config.json` |
-| `~/.local/share/turboy2` | `venv/`, `bin/` (bgutil-pot, AtomicParsley), `tool_versions.json` |
-| `~/.local/state/turboy2` | tempos, estado anti-bloqueio, selos de checagem, `crash.log` |
-| `~/.cache/turboy2` | zips temporários |
+🇺🇸 English (default) · 🇧🇷 Português (Brasil) — switch in **Settings → Language**.
 
-Arquivos da pasta do código (v74 e anteriores) são movidos sozinhos, uma única vez. Instalado pelo `.deb` (arquivo `PACKAGED`), o programa não cria atalhos nem roda apt: o pacote cuida do comando e das dependências.
+---
 
-## Uso (sem o .deb)
+## ⚡ Install
+
+> 📦 **.deb package:** coming soon with the first GitHub release.
+
+**From source (Ubuntu 22.04+):**
 
 ```bash
+git clone https://github.com/YOUR_USER/TurBoy2.git
+cd TurBoy2
 python3 main.py
 ```
 
-Na primeira execução o programa cria sozinho o comando **`turboy2`**: o atalho fica em
-`~/.local/bin` e um link em `/usr/local/bin` (pede a senha do sudo **uma única vez**), então basta digitar
-`turboy2` em qualquer pasta e em qualquer terminal, na hora. Ao abrir uma versão nova, o comando
-é religado nela automaticamente. Se o sudo for negado, o programa avisa e tenta de novo só depois de 24h
-(até lá, use `~/.local/bin/turboy2`). Para remover: `sudo rm /usr/local/bin/turboy2 ~/.local/bin/turboy2`.
-O comando antigo `clidownconvert` (v57 e anteriores) é removido automaticamente, e `clidown-*.json` é migrado para `turboy2-*.json` sem perder dados.
+**First run:** TurBoy2 installs and updates everything it needs (ffmpeg, wget, yt-dlp, Deno, PO Token…) and creates the global command. Updates are checked at most once every 24 h.
 
-Na primeira execução o TurBoy2 prepara tudo sozinho: instala via apt o que
-faltar (`python3-venv`, `ffmpeg`, `wget` — pede a senha do sudo), cria o
-ambiente virtual (`~/.local/share/turboy2/venv`) e instala o `requirements.txt` nele.
+**Then, from anywhere in the terminal:**
 
-**No máximo 1x a cada 24h** (no início do programa) ele verifica e atualiza automaticamente — antes disso, abre direto; falta de ffmpeg/wget ou falha na checagem anterior (ex.: sem internet) força a checagem. Manual: *Gerenciamento > Dependências*:
-
-| O quê | Como |
-|---|---|
-| yt-dlp (`yt-dlp[default]`, inclui o solver JS yt-dlp-ejs; requer Deno ≥ 2.3), mutagen, curl_cffi | `pip install --upgrade` (se mudar, o programa reinicia sozinho) |
-| ffmpeg, wget, miniaturas (ffmpegthumbnailer, gst-*), AV1 (gstreamer libav/bad), mediainfo, aria2 | `apt` — `apt update` 1x por dia; sudo só se houver algo a instalar/atualizar |
-| deno, bgutil-pot (PO Token), AtomicParsley | último release do GitHub, com conferência de sha256 e troca atômica |
-
-Sem internet, avisa e abre com o que já está instalado.
-
-## Arquitetura
-
-```
-main.py                  # entrypoint + menu principal
-config.py                 # config (~/.config/turboy2/turboy2-config.json)
-paths.py                  # pastas XDG (config/dados/estado/cache) e modo PACKAGED
-packaging/                # .deb: build_deb.sh, project.conf, ícones, .desktop
-ui.py                      # menus e prompts
-i18n.py                    # idiomas: t("texto") devolve o texto no idioma ativo
-lang_en.py                 # traduções para English (US) (chave = texto original em português)
-colors.py                  # paleta única (7 cores)
-textfmt.py                 # largura de texto/emojis em células e ícones
-tools.py                   # instala/atualiza pacotes apt (ver SYSTEM_PACKAGES), deno, curl_cffi, bgutil-pot (PO Token)
-network.py                 # detecção do gateway + reset wifi/IP
-bootstrap.py               # venv + dependências (Linux), roda antes de tudo
-engine/
-  classify.py              # decide, por link, media (yt-dlp) x site (wget)
-  naming.py                 # tipo de URL, format string, template de nomes
-  ytdlp_runner.py           # yt-dlp como biblioteca Python
-  progress.py              # etapas + histórico de tempos (estimativas)
-  dashboard.py             # menu dinâmico: grupo, item, barras por etapa, resumo
-  site_cloner.py            # mirror de sites via wget
+```bash
+turboy2
 ```
 
-## Trilhas de áudio (dublagens)
+…or click the **TurBoy2** icon in the Ubuntu applications menu. 🖱️
 
-No modo Vídeo, `Configurações > Vídeo > [4] Trilhas De Áudio` lista os 30 idiomas da dublagem automática do YouTube. Cada idioma tem o seu código na tela: `1a` marca/desmarca a trilha de áudio e `1s` a legenda (vários de uma vez: `1a 3a 1s`); a ordem das marcas é a ordem das trilhas no MKV. A Original é sempre a 1ª (fixa) e é a única por padrão; `[T]` marca todos e `[L]` limpa. Idioma marcado que o vídeo não tem é pulado; áudio-descrição e variantes DRC nunca entram; sites sem idioma por faixa seguem com 1 áudio. A 1ª trilha é a padrão e cada uma leva o seu idioma. Salvo em `AudioLanguages` na config. Código: `engine/audiotracks.py` e `audio_languages.py`.
+[IMAGE: screenshot — Ubuntu applications menu showing the TurBoy2 icon]
 
-## Legendas
+---
 
-Na mesma tela (`Configurações > Vídeo > [4] Trilhas De Áudio`), `[S]` liga/desliga as legendas (OFF por padrão); ligadas, aparece a coluna de legendas e número + `s` marca o idioma (ex.: `1s 3s`), na ordem de marcação. Entram a legenda manual do criador e a automática no idioma do próprio vídeo; a tradução automática nunca (dispara erro 429). São convertidas para SRT e embutidas no MKV (sem .srt soltos), com o idioma de cada uma e nenhuma como padrão. Idioma sem legenda ou erro ao baixar: o vídeo segue sem ela e o programa avisa. Usa a mesma pausa (Sleep) do anti-bloqueio. Salvo em `Subtitles` e `SubtitleLanguages`.
+## 🎮 Dead-simple menu
 
-## Idiomas
+```text
+[1] 🔗 Download URL
+[2] 📋 Download URL List (.txt)
+[3] 🔀 Download │ Convert
+[4] 🛠️ Settings
+[5] 📦 Management & Installs
+[X] 🚪 Exit
+```
 
-English (US) é o padrão; Português (Brasil) em Configurações > `[L]` Idioma/Language (salvo em `Language` no `turboy2-config.json`). O idioma ativo (mini bandeira colorida + nome + sigla) aparece no Menu Principal, acima do Modo (um embaixo do outro). Para traduzir um texto novo: envolva-o em `t("...")` no código e adicione a tradução em `lang_en.py`.
+Paste a link (video, channel, playlist or site) and press `Enter`. That's it.
 
-## Anti-bloqueio (pilar do projeto)
+---
 
-Tudo em `engine/antiblock.py`:
+## ⚠️ Honest notes
 
-- **Mesmas defesas no download e na enumeração** (proxy, cookies, PO Token, impersonate, geo).
-- **Pausas:** 5–10 s (config *Sleep*) antes de cada arquivo baixado; entre listagens, entre páginas de site e entre requisições do enumerador de site. *Sleep = 0* desliga tudo e é sinalizado em vermelho.
-- **Retentativa inteligente:** erro permanente (privado, removido, só p/ membros) não é repetido; entre tentativas do mesmo item a pausa dobra (teto 120 s).
-- **Detecção de bloqueio:** limite de sessão do YouTube, HTTP 429, "confirme que não é um robô". O lote **para** na hora, o resto fica `pendente` no log e o bloqueio é registrado (`.antiblock_state.json`, ~1 h): ao tentar retomar antes, o programa avisa e pergunta.
-- **Teto opcional de downloads/hora** (Configurações > Anti-Bloqueio > 9; 0 = sem teto). Referência da wiki do yt-dlp: ~300/h sem conta, ~2000/h com conta.
+- 🎯 I focused **much more on video downloads**, a little on **MP3 + volume normalization**. **Converter** and **site download** were *not* heavily tested — if you hit a problem, please [open an issue](../../issues). 🙏
+- 🇧🇷 The Brazilian Portuguese option exists because **I'm Brazilian**. Want your language? Add it, or change TurBoy2 however you like — it's **open source** and you can use **Claude Code** to do it, just like I did. 🤝
+- ⏳ Even with Claude Code, TurBoy2 took about **6 months** of bug fixes, improvements and new ideas to reach excellence — this is **version 77**.
+- ⚖️ Use TurBoy2 for content you have the right to download and respect each platform's terms and copyright laws. You are responsible for what you download.
 
-## Notas importantes
+## 🙏 Credits
 
-- **yt-dlp é usado como biblioteca** (`import yt_dlp`), não como binário solto —
-  permite plugar o PO Token
-  provider diretamente.
-- **YouTube em 2026 exige PO Token** pra maioria dos formatos em alta qualidade.
-  O TurBoy2 baixa automaticamente o `bgutil-pot` — um binário Rust standalone
-  (`jim60105/bgutil-ytdlp-pot-provider-rs`) que gera o token sob demanda, um
-  vídeo de cada vez. **Não precisa de Docker nem Node.js rodando** — é só um
-  binário chamado pontualmente pelo yt-dlp.
-- **Reset Wifi/IP**: detecta o gateway padrão sem libs compiladas (parse nativo
-  por SO) e abre a página do roteador no navegador, com instruções genéricas —
-  a automação do clique de reboot não é possível (varia por fabricante).
-- **Terminal limpo:** a saída do yt-dlp e dos auxiliares (Deno, PO Token, impersonate,
-  AtomicParsley, mutagen, wget, ffmpeg/ffprobe) é silenciada; só o menu dinâmico aparece.
-  Os vídeos individuais colados viram um único grupo "Individuais".
-- **Capa como miniatura:** o TurBoy2 ajusta (só no usuário, sem sudo) o `ffmpegthumbnailer`
-  em `~/.local/share/thumbnailers` com a opção `-m`, para o gerenciador de arquivos mostrar a
-  capa embutida em vez de um quadro do vídeo. Idempotente; limpa o cache de miniaturas só quando muda.
-- **Formato final:** no modo Video todo vídeo termina em **`.mkv`** (qualquer plataforma). Item marcado
-  `ok` no log com outro formato (ex.: `.mp4` de build antiga) é baixado de novo como `.mkv`, e `.mp4` com o
-  mesmo ID de um `.mkv` existente é apagado como resíduo. O menu **Converter** também gera `.mkv` (áudio: `.mp3`).
-- **Modo Site (wget):** clona páginas como estão — vídeos/mídias referenciados não são convertidos, para
-  não quebrar os links do HTML. A regra do `.mkv` vale só para downloads de mídia (yt-dlp).
-- Cada link colado é classificado **individualmente** (media vs site) usando
-  os extractors nativos do yt-dlp — nenhum domínio é hardcoded.
+Built by a Brazilian developer with the help of **[Claude Code](https://claude.com/claude-code)** (Anthropic) — and powered by the amazing open-source work of **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**, **[FFmpeg](https://ffmpeg.org/)** and **[GNU Wget](https://www.gnu.org/software/wget/)**.
 
-### Status do item: OK / INCOMPLETE / ERROR
-Cada item termina em ✅ verde (OK), 🟠 laranja (INCOMPLETE) ou ❌ vermelho (ERROR); o resumo do grupo e o "Total geral" mostram os três. **INCOMPLETE** = na melhor resolução dentro do limite só existe fps acima do teto (ex.: teto 30 fps e o 1080p só existe em 60): **nada é baixado** (não desce de resolução nem converte), o item é avisado em laranja e gravado no log como `incompleto`. Para baixar depois: suba o `FPS Máximo` em `Configurações > Vídeo` e baixe o link de novo (ou use `Enter` sem link para retomar pelos logs) — só os itens que faltam são baixados, com a config atual.
+## 📄 License
+
+[MIT](LICENSE) — free to use, modify and share. ⭐ **If TurBoy2 helped you, leave a star!**
