@@ -483,7 +483,7 @@ def _retry_failed_items(cfg, failed: list) -> None:
             chk_ok, _chk_msg = verify_checksum(stored_path, stored_checksum)
             if chk_ok:
                 grouplog.update_item(cfg, group_name, url, "ok", None,
-                                     "arquivo já íntegro (checksum OK)", specs)
+                                     t("arquivo já íntegro (checksum OK)"), specs)
                 group.skip(i, label, t("arquivo já íntegro"))
                 continue
 

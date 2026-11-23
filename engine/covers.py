@@ -4,6 +4,8 @@ pesa na cota que o YouTube controla.
 """
 from __future__ import annotations
 
+from i18n import t
+
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -28,13 +30,13 @@ def fetch_official_thumbnail(video_id: str, dest: Path, timeout: float = 20.0) -
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 continue  # esse tamanho não existe pra esse vídeo — tenta o próximo
-            return False, f"erro HTTP {exc.code}"
+            return False, t("erro HTTP {codigo}", codigo=exc.code)
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            return False, f"sem acesso ao servidor de miniaturas: {exc}"
+            return False, t("sem acesso ao servidor de miniaturas: {erro}", erro=exc)
         if len(data) >= _MIN_BYTES and data[:3] == b"\xff\xd8\xff":
             try:
                 dest.write_bytes(data)
             except OSError as exc:
-                return False, f"não conseguiu gravar a imagem: {exc}"
+                return False, t("não conseguiu gravar a imagem: {erro}", erro=exc)
             return True, name
-    return False, "nenhuma miniatura oficial em alta resolução disponível"
+    return False, t("nenhuma miniatura oficial em alta resolução disponível")

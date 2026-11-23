@@ -292,7 +292,7 @@ def prompt_date_filter() -> str | None:
 def _fmt_version(v: str | None) -> str:
     if not v:
         return f"{C_OFF}[OFF]{RESET}"
-    short = v.strip().splitlines()[0][:24]
+    short = t(v.strip().splitlines()[0]).split(" (")[0].rstrip(", ")[:24]  # "deno 2.9.8 (stable, release…)" -> "deno 2.9.8"
     return f"{C_INFO}[{short}]{RESET}"
 
 

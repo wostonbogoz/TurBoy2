@@ -6,6 +6,8 @@ enumera cada vídeo individualmente aqui e baixa um a um em ytdlp_runner.
 """
 from __future__ import annotations
 
+from i18n import t
+
 import time
 from urllib.parse import urlsplit
 
@@ -49,7 +51,7 @@ def _make_date_match_filter(start_ts: float):
     def _filter(info, **_):
         ts = info.get("timestamp")
         if ts is not None and ts < start_ts:
-            return "fora do período (anterior ao início)"
+            return t("fora do período (anterior ao início)")
         return None
     return _filter
 
@@ -133,18 +135,21 @@ class _ErrorCollector:
         self.errors.append(msg)
 
 
+_TIKTOK_SECUID_MSG = (
+    "TikTok não deixou extrair o ID interno desse perfil (secUid). "
+    "Causas comuns: perfil privado sem a sessão logada seguir a conta, "
+    "embed desativado pelo dono, ou o Firefox estava aberto durante o "
+    "download (feche o Firefox e tente de novo — o cookie fica travado "
+    "com ele aberto). Alternativa: pegue um link de vídeo desse perfil "
+    "e use 'tiktokuser:CHANNEL_ID' (o ID aparece na URL do vídeo)."
+)
+
+
 def _friendly_enumerate_error(raw_errors: list[str]) -> str:
     joined = " | ".join(raw_errors)
     if "secondary user id" in joined.lower():
-        return (
-            "TikTok não deixou extrair o ID interno desse perfil (secUid). "
-            "Causas comuns: perfil privado sem a sessão logada seguir a conta, "
-            "embed desativado pelo dono, ou o Firefox estava aberto durante o "
-            "download (feche o Firefox e tente de novo — o cookie fica travado "
-            "com ele aberto). Alternativa: pegue um link de vídeo desse perfil "
-            "e use 'tiktokuser:CHANNEL_ID' (o ID aparece na URL do vídeo)."
-        )
-    return joined or "yt-dlp não retornou informações para esse link"
+        return t(_TIKTOK_SECUID_MSG)
+    return joined or t("yt-dlp não retornou informações para esse link")
 
 
 def _flat_entry_url(e: dict) -> str | None:
@@ -208,7 +213,7 @@ def _fetch_flat_info(url: str, cfg, opts: dict, collector: _ErrorCollector) -> t
     except yt_dlp.utils.DownloadError as exc:
         return None, {"error": _friendly_enumerate_error([str(exc)] + collector.errors)}
     except Exception as exc:  # noqa: BLE001 — extractor de terceiro: devolve o erro em vez de derrubar
-        return None, {"error": f"Erro inesperado ao enumerar: {exc}"}
+        return None, {"error": t("Erro inesperado ao enumerar: {erro}", erro=exc)}
     if info is None:
         return None, {"error": _friendly_enumerate_error(collector.errors)}
     return info, None

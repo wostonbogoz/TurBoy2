@@ -7,6 +7,8 @@ do yt-dlp. Isso evita o wget travar/falhar no meio de um mirror gigante.
 """
 from __future__ import annotations
 
+from i18n import t
+
 import re
 import subprocess
 import time
@@ -18,7 +20,7 @@ from engine import antiblock, dashboard, progress
 
 _WGET_SSL_FAIL = 5  # código de saída do wget: falha na verificação do certificado TLS
 _BLOCKED_RE = re.compile(r"ERROR 429|429 Too Many Requests", re.IGNORECASE)
-_BLOCKED_MSG = "HTTP 429 Too Many Requests (rate-limited) — o site limitou as requisições"
+_BLOCKED_MSG = "HTTP 429 Too Many Requests (rate-limited) — o site limitou as requisições"  # traduzido na hora de usar (idioma ainda não carregado no import)
 
 
 def build_wget_args(url: str, cfg: Config, insecure: bool = False) -> tuple[list[str], Path]:
@@ -83,7 +85,7 @@ def _download_site(url: str, cfg: Config) -> tuple[bool, str]:
 
     insecure = False
     attempts = 1 + max(0, cfg.RetryOnFail)
-    last_error = "falha desconhecida"
+    last_error = t("falha desconhecida")
 
     for attempt in range(1, attempts + 1):
         progress.reset()
@@ -92,16 +94,16 @@ def _download_site(url: str, cfg: Config) -> tuple[bool, str]:
             returncode, saved_path, blocked = _run_wget(build_wget_args(url, cfg, insecure)[0])
             if returncode == _WGET_SSL_FAIL and not insecure:
                 insecure = True
-                dashboard.note("        aviso: certificado do site inválido — repetindo sem verificar o certificado")
+                dashboard.note(t("        aviso: certificado do site inválido — repetindo sem verificar o certificado"))
                 returncode, saved_path, blocked = _run_wget(build_wget_args(url, cfg, insecure)[0])
             if blocked:
                 step.end(ok=False)
-                return False, _BLOCKED_MSG
+                return False, t(_BLOCKED_MSG)
             # wget retorna 8 quando o servidor respondeu com erro em algum
             # recurso da página (ex: um asset 404) — não trata como falha total
             if returncode not in (0, 8):
                 step.end(ok=False)
-                last_error = f"wget saiu com código {returncode}"
+                last_error = t("wget saiu com código {codigo}", codigo=returncode)
             else:
                 step.end(ok=True)
                 step = progress.Step("checagem")
@@ -112,10 +114,10 @@ def _download_site(url: str, cfg: Config) -> tuple[bool, str]:
                 last_error = verify_msg
         except FileNotFoundError:
             step.end(ok=False)
-            return False, "wget não encontrado — rode a instalação de dependências primeiro"
+            return False, t("wget não encontrado — rode a instalação de dependências primeiro")
         except Exception as exc:  # noqa: BLE001 — falha inesperada vira "tentar de novo"
             step.end(ok=False)
-            last_error = f"Erro inesperado: {exc}"
+            last_error = t("Erro inesperado: {erro}", erro=exc)
 
         if attempt < attempts:
             time.sleep(min(30, 2 ** attempt))  # pausa crescente: bloqueio temporário não melhora martelando

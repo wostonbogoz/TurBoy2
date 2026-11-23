@@ -263,6 +263,65 @@ def _remove_legacy_shortcut() -> None:
         _LEGACY_STAMP.write_text(str(time.time()))
 
 
+_MENU_MARK = "# TurBoy2 menu entry"
+_ICON_SIZES = (16, 24, 32, 48, 64, 128, 256, 512)
+
+
+def _copy_if_different(src: Path, dst: Path) -> bool:
+    """Copia o arquivo só se o destino não existir ou for diferente. True = gravou algo."""
+    data = src.read_bytes()
+    if dst.is_file() and dst.read_bytes() == data:
+        return False
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+    return True
+
+
+def ensure_menu_entry(launcher: Path) -> None:
+    """Instalação pelo código: coloca o TurBoy2 no menu de aplicativos do Ubuntu (atalho .desktop +
+    ícones em ~/.local/share, só do usuário, sem sudo). Usa os arquivos de packaging/ desta pasta.
+    Silencioso quando nada muda; nunca derruba o programa. Não toca num .desktop que não seja nosso."""
+    src_desktop = ROOT / "packaging" / "turboy2.desktop"
+    icons_src = ROOT / "packaging" / "icons"
+    if not src_desktop.is_file() or not icons_src.is_dir():
+        return
+    share = Path.home() / ".local" / "share"
+    desktop = share / "applications" / "turboy2.desktop"
+    try:
+        lines = []
+        for line in src_desktop.read_text(encoding="utf-8").splitlines():
+            if line.startswith("Exec="):
+                line = f'Exec="{launcher}"'
+            lines.append(line)
+        content = f"{_MENU_MARK} (gerado automaticamente; não edite)\n" + "\n".join(lines) + "\n"
+        if desktop.is_file():
+            current = desktop.read_text(encoding="utf-8", errors="replace")
+            if _MENU_MARK not in current:
+                return  # arquivo do usuário/outro pacote: não mexe
+        else:
+            current = ""
+        changed = current != content
+        if changed:
+            desktop.parent.mkdir(parents=True, exist_ok=True)
+            desktop.write_text(content, encoding="utf-8")
+        hicolor = share / "icons" / "hicolor"
+        for n in _ICON_SIZES:
+            icon = icons_src / f"turboy2_{n}.png"
+            if icon.is_file():
+                changed |= _copy_if_different(icon, hicolor / f"{n}x{n}" / "apps" / "turboy2.png")
+        svg = icons_src / "turboy2.svg"
+        if svg.is_file():
+            changed |= _copy_if_different(svg, hicolor / "scalable" / "apps" / "turboy2.svg")
+        if changed:
+            for cmd in (["update-desktop-database", "-q", str(desktop.parent)],
+                        ["gtk-update-icon-cache", "-q", "-f", "-t", str(hicolor)]):
+                with contextlib.suppress(OSError, subprocess.SubprocessError):
+                    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+            print("  " + t("Ícone do TurBoy2 adicionado ao menu de aplicativos."))
+    except OSError:
+        pass  # menu é um extra: nunca impede o uso do programa
+
+
 def ensure_shortcut() -> None:
     """Deixa o programa chamável de qualquer pasta: cria (ou atualiza) o atalho `turboy2` em
     ~/.local/bin apontando para o main.py desta pasta e um link global em /usr/local/bin (sudo 1x).
@@ -283,5 +342,6 @@ def ensure_shortcut() -> None:
         return
     if status == "criado":
         print("  " + t("Comando `{cmd}` pronto: {alvo}", cmd=SHORTCUT_NAME, alvo=target))
+    ensure_menu_entry(target)
     if not _ensure_global_link(target) and status == "criado" and str(bin_dir) not in os.environ.get("PATH", "").split(os.pathsep):
         print("  " + t("Para usá-lo de qualquer pasta sem o caminho completo: faça logout/login (ou rode: source ~/.profile)."))

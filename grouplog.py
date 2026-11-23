@@ -369,7 +369,7 @@ def reconcile_item(
         with _checksum_step(found):
             specs = {"arquivo_path": str(found), "checksum_sha256": calculate_checksum(str(found))}
         update_item(cfg, name, url, "ok", item.get("title"),
-                    "recuperado do disco (log reconstruído, sem consultar o YouTube)", specs)
+                    t("recuperado do disco (log reconstruído, sem consultar o YouTube)"), specs)
         if cfg.DownloadMode == "Video":
             drop_mp4_leftovers(files, vid, found)
     if reporter:
@@ -403,7 +403,7 @@ def recover_item_from_disk(
         with _checksum_step(found):
             _apply_fingerprint(new_specs, str(found))
         update_item(cfg, name, url, "ok", item.get("title"),
-                    "recuperado do disco (arquivo íntegro, log atrasado)", new_specs)
+                    t("recuperado do disco (arquivo íntegro, log atrasado)"), new_specs)
         if (mode or cfg.DownloadMode) == "Video":
             drop_mp4_leftovers(files, vid, found)
     if reporter:
@@ -507,7 +507,7 @@ def sync_library(cfg: Config, on_progress=None) -> dict:
                     _apply_fingerprint(specs, str(path))  # íntegro, só mudou: reatualiza a referência
                     stats["atualizados"] += 1
                 else:
-                    item.update(status="falhou", detail="conferência: arquivo corrompido/incompleto: " + " ".join(msg.split()),
+                    item.update(status="falhou", detail=t("conferência: arquivo corrompido/incompleto: {detalhe}", detalhe=" ".join(msg.split())),
                                 attempted_at=datetime.now().isoformat(timespec="seconds"))
                     stats["corrompidos"] += 1
             except Exception as exc:  # noqa: BLE001 — 1 item com problema não impede conferir os outros
@@ -589,7 +589,7 @@ def find_updates(cfg: Config, on_progress=None) -> tuple[list[dict], str]:
                     entry["error"] = str(meta["error"])
             entry["new"] = [it for it in found if it["url"] not in items_log] if not entry["error"] else []
         except Exception as exc:  # noqa: BLE001 — 1 fonte com problema não impede checar as outras
-            entry["error"] = f"erro inesperado: {exc}"
+            entry["error"] = t("erro inesperado: {erro}", erro=exc)
         updates.append(entry)
         if antiblock.block_hit or (entry["error"] and antiblock.is_blocked(entry["error"])):
             antiblock.register_block(entry["error"] or "bloqueio durante a busca de novos")

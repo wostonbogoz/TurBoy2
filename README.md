@@ -105,17 +105,22 @@ Example: type  1a 3a 1s   →  audio tracks 1 and 3 + subtitle 1
 
 ## ⚡ Install
 
-> 📦 **.deb package:** coming soon with the first GitHub release.
+### 📦 Option 1 — .deb package (recommended)
 
-**From source (Ubuntu 22.04+):**
+Download `turboy2_77_all.deb` from the [Releases](https://github.com/wostonbogoz/TurBoy2/releases) page, then:
 
 ```bash
-git clone https://github.com/YOUR_USER/TurBoy2.git
-cd TurBoy2
-python3 main.py
+sudo apt install ./turboy2_77_all.deb
 ```
 
-**First run:** TurBoy2 installs and updates everything it needs (ffmpeg, wget, yt-dlp, Deno, PO Token…) and creates the global command. Updates are checked at most once every 24 h.
+Or download and install in one go:
+
+```bash
+wget https://github.com/wostonbogoz/TurBoy2/releases/download/v77/turboy2_77_all.deb
+sudo apt install ./turboy2_77_all.deb
+```
+
+**First run:** TurBoy2 installs and updates everything it needs (ffmpeg, wget, yt-dlp, Deno, PO Token…). Updates are checked at most once every 24 h.
 
 **Then, from anywhere in the terminal:**
 
@@ -127,6 +132,78 @@ turboy2
 
 ![TurBoy2 Icon Ubuntu Applications Menu 0](assets/turboy2-icon-ubuntu-aplications-menu-0.png)
 ![TurBoy2 Icon Ubuntu Applications Menu 1](assets/turboy2-icon-ubuntu-aplications-menu-1.png)
+
+> 💡 **Icon not in the apps grid?** Ubuntu hides apps that are pinned to the dock. Unpin TurBoy2 (right-click → *Remove from favorites*) and it shows up in the grid. You can always find it by pressing `Super` and typing `turboy2`.
+
+**Update** (install the newer `.deb` over the old one — your settings are kept):
+
+```bash
+sudo apt install ./turboy2_NEW_VERSION_all.deb
+```
+
+Same version number but a rebuilt `.deb`? Force the reinstall:
+
+```bash
+sudo apt install --reinstall ./turboy2_77_all.deb
+```
+
+**Check what is installed:**
+
+```bash
+dpkg -s turboy2 | grep -E "Status|Version"
+```
+
+#### 🗑️ Uninstall (.deb)
+
+```bash
+sudo apt remove turboy2
+```
+
+**Uninstall + purge** (also removes the package's config files):
+
+```bash
+sudo apt purge turboy2
+```
+
+**Remove your personal data too** (settings, logs, downloaded tools — your downloaded videos are NOT touched):
+
+```bash
+rm -rf ~/.config/turboy2 ~/.local/share/turboy2 ~/.local/state/turboy2 ~/.cache/turboy2
+```
+
+### 🧪 Option 2 — From source (Ubuntu 22.04+)
+
+```bash
+git clone https://github.com/wostonbogoz/TurBoy2.git
+cd TurBoy2
+python3 main.py
+```
+
+**First run:** TurBoy2 installs what's missing (python3-venv, ffmpeg, wget), creates its own virtual environment, installs and updates the tools it needs, and creates the global command (asks for `sudo` once). Then, from anywhere in the terminal:
+
+```bash
+turboy2
+```
+
+> 🖱️ On first run it also adds the **TurBoy2 icon to the Ubuntu applications menu** (for your user only, no `sudo`). Press `Super` and type `turboy2` if you don't see it in the grid.
+
+#### 🗑️ Uninstall (source)
+
+Remove the global command, the launcher, the applications-menu icon and your personal data (your downloaded videos are NOT touched):
+
+```bash
+sudo rm -f /usr/local/bin/turboy2
+rm -f ~/.local/bin/turboy2
+rm -f ~/.local/share/applications/turboy2.desktop
+rm -f ~/.local/share/icons/hicolor/*/apps/turboy2.*
+rm -rf ~/.config/turboy2 ~/.local/share/turboy2 ~/.local/state/turboy2 ~/.cache/turboy2
+```
+
+Then delete the folder you cloned (adjust the path if you cloned somewhere else):
+
+```bash
+rm -rf ~/TurBoy2
+```
 
 ---
 
@@ -147,7 +224,7 @@ Paste a link (video, channel, playlist or site) and press `Enter`. That's it.
 
 ## ⚠️ Honest notes
 
-- 🎯 I focused **much more on video downloads**, a little on **MP3 + volume normalization**. **Converter** and **site download** were *not* heavily tested — if you hit a problem, please [open an issue](../../issues). 🙏
+- 🎯 I focused **much more on video downloads**, a little on **MP3 + volume normalization**. **Converter** and **site download** were *not* heavily tested — if you hit a problem, please [open an issue](https://github.com/wostonbogoz/TurBoy2/issues). 🙏
 - 🇧🇷 The Brazilian Portuguese option exists because **I'm Brazilian**. Want your language? Add it, or change TurBoy2 however you like — it's **open source** and you can use **Claude Code** to do it, just like I did. 🤝
 - ⏳ Even with Claude Code, TurBoy2 took about **6 months** of bug fixes, improvements and new ideas to reach excellence — this is **version 77**.
 - ⚖️ Use TurBoy2 for content you have the right to download and respect each platform's terms and copyright laws. You are responsible for what you download.
@@ -159,3 +236,14 @@ Built by a Brazilian developer with the help of **[Claude Code](https://claude.c
 ## 📄 License
 
 [MIT](LICENSE) — free to use, modify and share. ⭐ **If TurBoy2 helped you, leave a star!**
+
+---
+
+## 🙏 Final thoughts
+
+If it weren't for **God** and His love, and for **God** having placed my mother, **LusMaria Ferreira**, in my life, I would never have made it this far. 🕊️
+
+First of all, **thank you, God**. Then, **thank you, Mom** — for everything you are and everything you did for me. ❤️
+
+> *"Jesus said to him, 'I am the way, and the truth, and the life. No one comes to the Father except through me.'"*
+> — **John 14:6**

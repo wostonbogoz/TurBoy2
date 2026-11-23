@@ -6,6 +6,8 @@ Saída: {RootPath}/_Convertidos/ preservando a estrutura de subpastas.
 """
 from __future__ import annotations
 
+from i18n import t
+
 import os
 import re
 import subprocess
@@ -89,7 +91,7 @@ def _run_ffmpeg(cmd: list[str], duration: float | None, tmp: Path, dst: Path) ->
             try:
                 os.replace(tmp, dst)
             except OSError as exc:
-                ok, errors = False, [f"não consegui gravar o arquivo final: {exc}"]
+                ok, errors = False, [t("não consegui gravar o arquivo final: {erro}", erro=exc)]
         step.end(ok=ok)
         if ok:
             return True, f"OK → {dst.name}"
@@ -116,7 +118,7 @@ def convert_file(src: Path, cfg, out_root: Path) -> tuple[bool, str]:
     dst = _output_path(src, cfg, out_root, is_video)
     dst.parent.mkdir(parents=True, exist_ok=True)
     if dst.exists():
-        return True, "já convertido — pulado"
+        return True, t("já convertido — pulado")
     # Converte num arquivo temporário e só renomeia no sucesso: uma interrupção nunca deixa
     # um arquivo pela metade com o nome final (que seria pulado como "já convertido").
     tmp = dst.with_name(f"{dst.stem}.converting{dst.suffix}")

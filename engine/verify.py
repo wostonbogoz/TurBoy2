@@ -3,6 +3,8 @@ por completo antes de marcar o item como concluído.
 """
 from __future__ import annotations
 
+from i18n import t
+
 import hashlib
 import json
 import random
@@ -20,15 +22,15 @@ def verify_media_quick(filepath: str) -> tuple[bool, str, float]:
     path = Path(filepath)
     try:
         if not path.exists() or path.stat().st_size == 0:
-            return False, "arquivo ausente ou vazio", 0.0
+            return False, t("arquivo ausente ou vazio"), 0.0
     except OSError:
-        return False, "arquivo ausente ou vazio", 0.0
+        return False, t("arquivo ausente ou vazio"), 0.0
 
     duration = _duration_of(str(path))
     if duration <= 0.5:
         # Vídeo/áudio real baixado do YouTube/TikTok não tem duração real abaixo
         # disso — valor tão baixo (ou ilegível) é sinal de arquivo corrompido/truncado.
-        return False, f"duração suspeita ({duration:.3f}s) — arquivo corrompido/truncado", duration
+        return False, t("duração suspeita ({duration:.3f}s) — arquivo corrompido/truncado", duration=duration), duration
     return True, f"OK ({duration:.1f}s)", duration
 
 
@@ -82,15 +84,15 @@ def _full_decode_check(path: Path, duration: float) -> tuple[bool, str]:
                 capture_output=True, text=True, timeout=60,
             )
         except subprocess.TimeoutExpired:
-            return False, "tempo esgotado verificando integridade do arquivo"
+            return False, t("tempo esgotado verificando integridade do arquivo")
         real = _decode_errors(tail.stderr, clean_exit=tail.returncode == 0)
         if tail.returncode != 0 or real:
-            return False, f"final do arquivo corrompido/truncado: {' '.join(real)[:200] or tail.returncode}"
-        return True, "aviso: decodificação completa excedeu o tempo, só o final foi conferido"
+            return False, t("final do arquivo corrompido/truncado: {detalhe}", detalhe=' '.join(real)[:200] or tail.returncode)
+        return True, t("aviso: decodificação completa excedeu o tempo, só o final foi conferido")
     real = _decode_errors(dec.stderr, clean_exit=dec.returncode == 0)
     if dec.returncode != 0 or real:
-        detail = " ".join(real)[:200] or f"código {dec.returncode}"
-        return False, f"arquivo corrompido/truncado: {detail}"
+        detail = " ".join(real)[:200] or t("código {n}", n=dec.returncode)
+        return False, t("arquivo corrompido/truncado: {detalhe}", detalhe=detail)
     return True, ""
 
 
@@ -112,7 +114,7 @@ def verify_streams(filepath: str, expect_audio: bool | None = None, min_audio: i
         streams = probe.get("streams", [])
         fmt_dur = float((probe.get("format") or {}).get("duration") or 0)
     except (subprocess.TimeoutExpired, json.JSONDecodeError):
-        return True, "faixas não verificáveis — pulado"  # não condena arquivo por falha da própria checagem
+        return True, t("faixas não verificáveis — pulado")  # não condena arquivo por falha da própria checagem
 
     video = [st for st in streams if st.get("codec_type") == "video"
              and st.get("disposition", {}).get("attached_pic") != 1]
@@ -125,11 +127,11 @@ def verify_streams(filepath: str, expect_audio: bool | None = None, min_audio: i
             return 0
 
     if video and not any(_pk(v) > 0 for v in video):
-        return False, "faixa de vídeo sem nenhum quadro"
+        return False, t("faixa de vídeo sem nenhum quadro")
     if expect_audio and not any(_pk(a) > 0 for a in audio):
-        return False, "áudio ausente (a fonte tem áudio)"
+        return False, t("áudio ausente (a fonte tem áudio)")
     if min_audio > 1 and sum(1 for a in audio if _pk(a) > 0) < min_audio:
-        return False, f"trilhas de áudio faltando (esperadas {min_audio}, no arquivo {sum(1 for a in audio if _pk(a) > 0)})"
+        return False, t("trilhas de áudio faltando (esperadas {esperadas}, no arquivo {no_arquivo})", esperadas=min_audio, no_arquivo=sum(1 for a in audio if _pk(a) > 0))
     if video:
         v = video[0]
         try:
@@ -161,17 +163,17 @@ def verify_duration_match(
     actual = _duration_of(str(filepath))
 
     if actual <= 0:
-        return True, "duração do arquivo não disponível — verificação pulada"
+        return True, t("duração do arquivo não disponível — verificação pulada")
 
     diff = abs(actual - expected_seconds)
     h_actual  = _fmt_dur(actual)
     h_expected = _fmt_dur(expected_seconds)
 
     if diff <= warn_threshold:
-        return True, f"duração OK  arquivo={h_actual}  fonte={h_expected}  diff={diff:.1f}s"
+        return True, t("duração OK  arquivo={a}  fonte={e}  diff={d:.1f}s", a=h_actual, e=h_expected, d=diff)
     if diff <= fail_threshold:
-        return True, f"AVISO duração divergente  arquivo={h_actual}  fonte={h_expected}  diff={diff:.1f}s"
-    return False, f"FALHOU duração divergente  arquivo={h_actual}  fonte={h_expected}  diff={diff:.1f}s"
+        return True, t("AVISO duração divergente  arquivo={a}  fonte={e}  diff={d:.1f}s", a=h_actual, e=h_expected, d=diff)
+    return False, t("FALHOU duração divergente  arquivo={a}  fonte={e}  diff={d:.1f}s", a=h_actual, e=h_expected, d=diff)
 
 
 def _fmt_dur(seconds: float) -> str:
@@ -184,10 +186,10 @@ def _fmt_dur(seconds: float) -> str:
 
 def verify_site_page(filepath: str | None) -> tuple[bool, str]:
     if not filepath:
-        return False, "wget não reportou arquivo salvo"
+        return False, t("wget não reportou arquivo salvo")
     path = Path(filepath)
     if not path.exists() or path.stat().st_size == 0:
-        return False, "arquivo ausente ou vazio"
+        return False, t("arquivo ausente ou vazio")
     return True, f"OK ({path.stat().st_size} bytes)"
 
 
@@ -218,7 +220,7 @@ def verify_checksum(filepath: str, expected: str, algo: str = "sha256") -> tuple
     """
     actual = calculate_checksum(filepath, algo)
     if actual is None:
-        return False, "arquivo ausente — checksum não calculável"
+        return False, t("arquivo ausente — checksum não calculável")
     if actual.lower() == expected.lower():
         return True, f"checksum OK  {algo.upper()}={actual[:16]}..."
     return False, (
@@ -307,7 +309,7 @@ def _set_cover(path: Path, image: Path, mime: str, filename: str) -> tuple[bool,
     MKV: anexo (-attach). MP4/outros: faixa de imagem com disposição attached_pic."""
     streams = _probe_streams(str(path))
     if streams is None:
-        return False, "não conseguiu ler os streams do arquivo"
+        return False, t("não conseguiu ler os streams do arquivo")
     drop = [st["index"] for st in streams if _is_cover(st)]
     kept = [st for st in streams if st["index"] not in drop]
     temp_out = path.parent / f"{path.stem}.thumb_tmp{path.suffix}"
@@ -326,11 +328,11 @@ def _set_cover(path: Path, image: Path, mime: str, filename: str) -> tuple[bool,
                    str(temp_out)]
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
         if out.returncode != 0 or not temp_out.exists() or temp_out.stat().st_size == 0:
-            return False, f"não conseguiu embutir: {' '.join(out.stderr.split())[-300:]}"
+            return False, t("não conseguiu embutir: {detalhe}", detalhe=' '.join(out.stderr.split())[-300:])
         try:
             temp_out.replace(path)
         except OSError as exc:
-            return False, f"não conseguiu substituir o arquivo (em uso?): {exc}"
+            return False, t("não conseguiu substituir o arquivo (em uso?): {erro}", erro=exc)
         return True, "capa embutida"
     except subprocess.TimeoutExpired:
         return False, "tempo esgotado embutindo a capa"
@@ -383,7 +385,7 @@ def _embed_official_cover(path: Path, video_id: str) -> tuple[bool, str]:
     main = next((st for st in streams if st.get("codec_type") == "video"
                  and st.get("disposition", {}).get("attached_pic") != 1), None)
     if main and (main.get("height") or 0) > (main.get("width") or 0):
-        return False, "vídeo vertical"
+        return False, t("vídeo vertical")
     tmp = path.parent / f"{path.stem}.thumb_tmp.orig.jpg"
     try:
         ok, info = covers.fetch_official_thumbnail(video_id, tmp)
@@ -401,13 +403,13 @@ def embed_thumbnail_from_frame(filepath: str, video_id: str | None = None) -> tu
     é um frame, pra poder trocar pela oficial depois). Se já tem capa, não mexe em nada."""
     path = Path(filepath)
     if path.suffix.lower() not in VIDEO_EXTS:
-        return False, "não é vídeo (áudio não tem frame pra extrair)"
+        return False, t("não é vídeo (áudio não tem frame pra extrair)")
     streams = _probe_streams(filepath)
     if streams is None:
         # Não conseguiu ler os streams: não dá pra saber se já há capa — não mexe.
-        return False, "não conseguiu ler os streams — capa não alterada"
+        return False, t("não conseguiu ler os streams — capa não alterada")
     if any(_is_cover(st) for st in streams):
-        return True, "já tem capa — mantida"
+        return True, t("já tem capa — mantida")
 
     if video_id:
         ok, msg = _embed_official_cover(path, video_id)
@@ -416,7 +418,7 @@ def embed_thumbnail_from_frame(filepath: str, video_id: str | None = None) -> tu
 
     duration = _duration_of(filepath)
     if not duration:
-        return False, "não conseguiu ler metadados do arquivo"
+        return False, t("não conseguiu ler metadados do arquivo")
     # Ponto aleatório entre 20% e 80%: evita vinheta/encerramento e frames iguais entre vídeos.
     frame_time = duration * random.uniform(0.2, 0.8)
     frame_path = path.parent / f"{path.stem}.thumb_tmp.jpg"
@@ -427,9 +429,9 @@ def embed_thumbnail_from_frame(filepath: str, video_id: str | None = None) -> tu
             capture_output=True, text=True, timeout=30,
         )
         if out.returncode != 0 or not frame_path.exists() or frame_path.stat().st_size == 0:
-            return False, f"não conseguiu extrair frame: {' '.join(out.stderr.split())[-300:]}"
+            return False, t("não conseguiu extrair frame: {detalhe}", detalhe=' '.join(out.stderr.split())[-300:])
         ok, msg = _set_cover(path, frame_path, "image/jpeg", "cover_frame.jpg")
-        return (True, "thumbnail gerada a partir do próprio vídeo e embutida") if ok else (False, msg)
+        return (True, t("thumbnail gerada a partir do próprio vídeo e embutida")) if ok else (False, msg)
     except subprocess.TimeoutExpired:
         return False, "tempo esgotado extraindo o frame"
     finally:

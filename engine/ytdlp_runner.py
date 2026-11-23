@@ -407,7 +407,7 @@ class _ItemDownload:
             self.clients += list(LOW_QUALITY_CLIENTS)
         self.client_idx = 0
         self.attempts = 1 + max(0, cfg.RetryOnFail) + len(self.clients) - 1
-        self.last_error = "falha desconhecida"
+        self.last_error = t("falha desconhecida")
 
     def _track_filename(self, d: dict) -> None:
         fn = d.get("filename")
@@ -434,7 +434,7 @@ class _ItemDownload:
                     return
                 time.sleep(2)
         except Exception as exc:  # noqa: BLE001 — capa é best-effort, nunca invalida um download bom
-            reason = f"erro inesperado: {exc}"
+            reason = t("erro inesperado: {erro}", erro=exc)
         dashboard.note("        " + t("aviso: capa não embutida ({motivo})", motivo=reason))
 
     def _expects_audio(self, info) -> bool | None:
@@ -453,7 +453,7 @@ class _ItemDownload:
     def _exclude_tiktok_silent_format(self, msg: str, info) -> None:
         """Bug do TikTok (yt-dlp #16950): alguns formatos bytevc1 dizem ter áudio mas vêm sem.
         Esse formato sai da seleção e a próxima tentativa pega o melhor dos restantes."""
-        if not (_is_tiktok(self.url) and "áudio ausente" in msg):
+        if not (_is_tiktok(self.url) and ("áudio ausente" in msg or t("áudio ausente") in msg)):
             return
         for f in (info or {}).get("requested_formats") or [info or {}]:
             fid = f.get("format_id")
@@ -465,7 +465,7 @@ class _ItemDownload:
         (em uso?), devolve _STOP: a próxima tentativa só reaproveitaria o mesmo arquivo ruim."""
         self.last_error = msg
         if not _cleanup_failed_download(filepath):
-            self.last_error = f"{msg} — e não consegui apagar o arquivo corrompido (apague manualmente): {filepath}"
+            self.last_error = msg + t(" — e não consegui apagar o arquivo corrompido (apague manualmente): {caminho}", caminho=filepath)
             return _STOP
         return None
 
@@ -485,7 +485,7 @@ class _ItemDownload:
             if s_ok:
                 delivered = _delivered(info) if self.cfg.DownloadMode == "Video" else ""
                 return True, f"{ok_msg} | " + t("entregue: {qualidade}", qualidade=delivered) if delivered else ok_msg, filepath
-            s_msg = f"arquivo corrompido depois de embutir a capa: {s_msg}"
+            s_msg = t("arquivo corrompido depois de embutir a capa: {detalhe}", detalhe=s_msg)
         self._exclude_tiktok_silent_format(s_msg, info)
         return self._reject(filepath, s_msg)
 
@@ -585,7 +585,7 @@ class _ItemDownload:
         progress.finish_download(ok=info is not None)
         filepath = _extract_final_filepath(info)
         if not filepath:
-            self.last_error = ydl.last_error or "yt-dlp não reportou o arquivo final"
+            self.last_error = ydl.last_error or t("yt-dlp não reportou o arquivo final")
             return None
         self._warn_low_res(info)
         res = self._validate(filepath, info)
@@ -608,7 +608,7 @@ class _ItemDownload:
             except yt_dlp.utils.DownloadError as exc:
                 self.last_error = str(exc) or f"DownloadError ({type(exc).__name__})"
             except Exception as exc:  # noqa: BLE001 — falha inesperada não deve derrubar o lote
-                self.last_error = f"Erro inesperado: {exc}" if str(exc) else f"Erro inesperado: {type(exc).__name__}"
+                self.last_error = t("Erro inesperado: {erro}", erro=exc if str(exc) else type(exc).__name__)
 
             # Só chega aqui quando a tentativa falhou: limpa qualquer .temp.EXT/fragmento que ela
             # tenha deixado, mesmo sem ter gerado um filepath final.

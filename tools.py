@@ -711,7 +711,8 @@ def run_updates(
 def _bin_version(path_or_name: str, version_flag: str = "--version") -> str | None:
     try:
         out = subprocess.run(
-            [path_or_name, version_flag], capture_output=True, text=True, timeout=10
+            [path_or_name, version_flag], capture_output=True, text=True, timeout=10,
+            env={**os.environ, "LC_ALL": "C", "LANGUAGE": "C"},
         )
         return (out.stdout or out.stderr).strip().splitlines()[0]
     except (OSError, subprocess.SubprocessError, IndexError):

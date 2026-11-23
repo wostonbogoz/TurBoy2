@@ -105,17 +105,22 @@ Exemplo: digite  1a 3a 1s   →  trilhas de áudio 1 e 3 + legenda 1
 
 ## ⚡ Instalação
 
-> 📦 **Pacote .deb:** em breve, junto com a primeira release no GitHub.
+### 📦 Opção 1 — Pacote .deb (recomendado)
 
-**A partir do código-fonte (Ubuntu 22.04+):**
+Baixe o `turboy2_77_all.deb` na página de [Releases](https://github.com/wostonbogoz/TurBoy2/releases) e rode:
 
 ```bash
-git clone https://github.com/YOUR_USER/TurBoy2.git
-cd TurBoy2
-python3 main.py
+sudo apt install ./turboy2_77_all.deb
 ```
 
-**Primeira execução:** o TurBoy2 instala e atualiza tudo o que precisa (ffmpeg, wget, yt-dlp, Deno, PO Token…) e cria o comando global. As atualizações são checadas no máximo 1 vez a cada 24 h.
+Ou baixe e instale de uma vez:
+
+```bash
+wget https://github.com/wostonbogoz/TurBoy2/releases/download/v77/turboy2_77_all.deb
+sudo apt install ./turboy2_77_all.deb
+```
+
+**Primeira execução:** o TurBoy2 instala e atualiza tudo o que precisa (ffmpeg, wget, yt-dlp, Deno, PO Token…). As atualizações são checadas no máximo 1 vez a cada 24 h.
 
 **Depois, de qualquer lugar no terminal:**
 
@@ -127,6 +132,78 @@ turboy2
 
 ![TurBoy2 Icon Ubuntu Applications Menu 0](assets/turboy2-icon-ubuntu-aplications-menu-0.png)
 ![TurBoy2 Icon Ubuntu Applications Menu 1](assets/turboy2-icon-ubuntu-aplications-menu-1.png)
+
+> 💡 **Ícone não aparece na grade de aplicativos?** O Ubuntu esconde da grade os apps fixados na barra lateral. Desafixe o TurBoy2 (botão direito → *Remover dos favoritos*) e ele aparece na grade. Você também o encontra apertando `Super` e digitando `turboy2`.
+
+**Atualizar** (instale o `.deb` novo por cima do antigo — suas configurações são mantidas):
+
+```bash
+sudo apt install ./turboy2_NOVA_VERSAO_all.deb
+```
+
+Mesmo número de versão, mas o `.deb` foi refeito? Force a reinstalação:
+
+```bash
+sudo apt install --reinstall ./turboy2_77_all.deb
+```
+
+**Ver o que está instalado:**
+
+```bash
+dpkg -s turboy2 | grep -E "Status|Version"
+```
+
+#### 🗑️ Desinstalar (.deb)
+
+```bash
+sudo apt remove turboy2
+```
+
+**Desinstalar + purge** (remove também os arquivos de configuração do pacote):
+
+```bash
+sudo apt purge turboy2
+```
+
+**Apagar também seus dados pessoais** (configurações, logs, ferramentas baixadas — seus vídeos baixados NÃO são apagados):
+
+```bash
+rm -rf ~/.config/turboy2 ~/.local/share/turboy2 ~/.local/state/turboy2 ~/.cache/turboy2
+```
+
+### 🧪 Opção 2 — A partir do código-fonte (Ubuntu 22.04+)
+
+```bash
+git clone https://github.com/wostonbogoz/TurBoy2.git
+cd TurBoy2
+python3 main.py
+```
+
+**Primeira execução:** o TurBoy2 instala o que faltar (python3-venv, ffmpeg, wget), cria o próprio ambiente virtual, instala e atualiza as ferramentas de que precisa e cria o comando global (pede `sudo` uma vez). Depois, de qualquer lugar no terminal:
+
+```bash
+turboy2
+```
+
+> 🖱️ Na primeira execução ele também adiciona o **ícone do TurBoy2 ao menu de aplicativos do Ubuntu** (só para o seu usuário, sem `sudo`). Aperte `Super` e digite `turboy2` se não o vir na grade.
+
+#### 🗑️ Desinstalar (código-fonte)
+
+Remova o comando global, o atalho, o ícone do menu de aplicativos e seus dados pessoais (seus vídeos baixados NÃO são apagados):
+
+```bash
+sudo rm -f /usr/local/bin/turboy2
+rm -f ~/.local/bin/turboy2
+rm -f ~/.local/share/applications/turboy2.desktop
+rm -f ~/.local/share/icons/hicolor/*/apps/turboy2.*
+rm -rf ~/.config/turboy2 ~/.local/share/turboy2 ~/.local/state/turboy2 ~/.cache/turboy2
+```
+
+Depois apague a pasta que você clonou (ajuste o caminho se clonou em outro lugar):
+
+```bash
+rm -rf ~/TurBoy2
+```
 
 ---
 
@@ -147,7 +224,7 @@ Cole um link (vídeo, canal, playlist ou site) e aperte `Enter`. Só isso.
 
 ## ⚠️ Avisos honestos
 
-- 🎯 Foquei **muito mais nos downloads de vídeo**, um pouco em **MP3 + normalização de volume**. **Conversor** e **download de sites** eu *não* cheguei a testar a fundo — se tiver problemas, por favor [abra uma issue](../../issues). 🙏
+- 🎯 Foquei **muito mais nos downloads de vídeo**, um pouco em **MP3 + normalização de volume**. **Conversor** e **download de sites** eu *não* cheguei a testar a fundo — se tiver problemas, por favor [abra uma issue](https://github.com/wostonbogoz/TurBoy2/issues). 🙏
 - 🇧🇷 A opção em português existe porque **eu sou brasileiro**. Quer o seu idioma? Adicione, ou modifique o TurBoy2 como quiser — é **código aberto** e você pode usar o **Claude Code** para isso, como eu fiz. 🤝
 - ⏳ Mesmo com o Claude Code, o TurBoy2 levou cerca de **6 meses** de correções de bugs, melhorias e novas ideias para chegar à excelência — esta é a **versão 77**.
 - ⚖️ Use o TurBoy2 para conteúdo que você tem direito de baixar e respeite os termos de cada plataforma e as leis de direitos autorais. A responsabilidade pelo que baixar é sua.
@@ -159,3 +236,14 @@ Criado por um desenvolvedor brasileiro com a ajuda do **[Claude Code](https://cl
 ## 📄 Licença
 
 [MIT](LICENSE) — livre para usar, modificar e compartilhar. ⭐ **Se o TurBoy2 te ajudou, deixe uma estrela!**
+
+---
+
+## 🙏 Considerações finais
+
+Se não fosse, primeiramente, por **Deus** e pelo Seu amor, e também por Ele ter colocado a minha mãe, **LusMaria Ferreira**, na minha vida, jamais eu teria chegado até aqui. 🕊️
+
+Primeiramente, **obrigado, Deus**. Depois, **obrigado, mãe** — por tudo o que você é e por tudo o que fez por mim. ❤️
+
+> *"Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida; ninguém vem ao Pai, senão por mim."*
+> — **João 14:6**

@@ -7,6 +7,8 @@ monolítico, que costuma travar/falhar no meio de sites grandes.
 """
 from __future__ import annotations
 
+from i18n import t
+
 import re
 import shutil
 from collections import deque
@@ -84,10 +86,10 @@ def backup_domain(start_url: str, cfg: Config) -> tuple[bool, str]:
     domain = urlparse(start_url).netloc or "site"
     dest_dir = Path(cfg.RootPath) / "sites" / domain
     if not dest_dir.exists():
-        return False, "pasta do site não encontrada"
+        return False, t("pasta do site não encontrada")
     archive_base = str(dest_dir)  # shutil adiciona .zip
     try:
         shutil.make_archive(archive_base, "zip", root_dir=dest_dir)
         return True, f"{archive_base}.zip"
     except OSError as exc:
-        return False, f"erro ao compactar: {exc}"
+        return False, t("erro ao compactar: {erro}", erro=exc)
