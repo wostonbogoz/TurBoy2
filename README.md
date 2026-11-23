@@ -14,7 +14,7 @@
 
 **🇺🇸 English** · [🇧🇷 Português](README.pt-BR.md)
 
-![TurBoy2 menu](assets/menu-1280x640.png)
+![TurBoy2 Menu](assets/menu.png)
 
 </div>
 
@@ -51,7 +51,9 @@ By far. Here is what sets TurBoy2 apart:
 | 🌐 | **Whole websites** | Mirror full sites with integrity checks |
 | 🔄 | **Converter** | Video → `.mkv`, audio → `.mp3` |
 
-[IMAGE: GIF-free screenshot — the dashboard during a channel download (progress bars per stage, ✅ OK / 🟠 INCOMPLETE / ❌ ERROR summary)]
+![TurBoy2 Download Progress 0](assets/download-progress-0.png)
+![TurBoy2 Download Progress 1](assets/download-progress-1.png)
+![TurBoy2 Download Progress Complete](assets/download-progress-complete.png)
 
 ---
 
