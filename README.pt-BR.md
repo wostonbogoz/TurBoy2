@@ -95,7 +95,7 @@ O status de cada item é sempre claro: ✅ **OK** · 🟠 **INCOMPLETO** (a qual
 Exemplo: digite  1a 3a 1s   →  trilhas de áudio 1 e 3 + legenda 1
 ```
 
-[IMAGEM: print — tela "Trilhas De Áudio" com a lista de idiomas e alguns marcados]
+![TurBoy2 Language - Audio - Subtitle](assets/language-audio-subtile.png)
 
 ## 🌍 Idiomas do aplicativo
 
