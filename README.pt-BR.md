@@ -14,7 +14,7 @@
 
 [🇺🇸 English](README.md) · **🇧🇷 Português**
 
-![TurBoy2 Menu](assets/menu.png)
+![TurBoy2 Menu](assets/turboy2-menu.png)
 
 </div>
 
@@ -51,9 +51,9 @@ Veja o que diferencia o TurBoy2:
 | 🌐 | **Sites inteiros** | Baixa sites completos com checagem de integridade |
 | 🔄 | **Conversor** | Vídeo → `.mkv`, áudio → `.mp3` |
 
-![TurBoy2 Download Progress 0](assets/download-progress-0.png)
-![TurBoy2 Download Progress 1](assets/download-progress-1.png)
-![TurBoy2 Download Progress Complete](assets/download-progress-complete.png)
+![TurBoy2 Download Progress 0](assets/turboy2-download-progress-0.png)
+![TurBoy2 Download Progress 1](assets/turboy2-download-progress-1.png)
+![TurBoy2 Download Progress Complete](assets/turboy2-download-progress-complete.png)
 
 ---
 
@@ -95,7 +95,7 @@ O status de cada item é sempre claro: ✅ **OK** · 🟠 **INCOMPLETO** (a qual
 Exemplo: digite  1a 3a 1s   →  trilhas de áudio 1 e 3 + legenda 1
 ```
 
-![TurBoy2 Language - Audio - Subtitle](assets/language-audio-subtile.png)
+![TurBoy2 Language - Audio Track - Subtitle](assets/turboy2-language-audiotrack-subtitle.png)
 
 ## 🌍 Idiomas do aplicativo
 
@@ -125,7 +125,8 @@ turboy2
 
 …ou clique no ícone **TurBoy2** no menu de aplicativos do Ubuntu. 🖱️
 
-[IMAGEM: print — menu de aplicativos do Ubuntu mostrando o ícone do TurBoy2]
+![TurBoy2 Icon Ubuntu Applications Menu 0](assets/turboy2-icon-ubuntu-aplications-menu-0.png)
+![TurBoy2 Icon Ubuntu Applications Menu 1](assets/turboy2-icon-ubuntu-aplications-menu-1.png)
 
 ---
 
