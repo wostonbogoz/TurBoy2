@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/turbo2-logo.png" width="160" alt="TurBoy2 logo">
+<img src="assets/turboy2-logo.png" width="160" alt="TurBoy2 logo">
 
 # 🚀 TurBoy2
 
