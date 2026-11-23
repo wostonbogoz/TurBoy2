@@ -95,7 +95,7 @@ Item status is always clear: ✅ **OK** · 🟠 **INCOMPLETE** (the quality you 
 Example: type  1a 3a 1s   →  audio tracks 1 and 3 + subtitle 1
 ```
 
-[IMAGE: screenshot — the "Audio Tracks" screen with the language list and a few marked]
+![TurBoy2 Language - Audio - Subtitle](assets/language-subtile-audio.png)
 
 ## 🌍 Languages of the app
 
