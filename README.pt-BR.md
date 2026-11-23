@@ -14,7 +14,7 @@
 
 [🇺🇸 English](README.md) · **🇧🇷 Português**
 
-[IMAGEM: banner / destaque — print do menu principal do TurBoy2 no terminal (moldura ciano, grupos roxos, valores laranja), ~1280x640]
+![TurBoy2 menu](assets/menu-1280x640.png)
 
 </div>
 
