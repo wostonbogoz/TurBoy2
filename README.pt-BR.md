@@ -2,7 +2,7 @@
 
 <img src="assets/turboy2-logo.png" width="160" alt="Logo do TurBoy2">
 
-# 🚀 TurBoy2
+# 🤖 TurBoy2 ⚡
 
 ### O gerenciador de downloads mais completo para Linux — vídeos, canais e playlists inteiros, MP3 e sites completos
 
