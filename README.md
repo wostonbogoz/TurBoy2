@@ -7,7 +7,7 @@
 ### The most complete download manager for Linux — videos, whole channels, playlists, MP3 and entire websites
 
 ![Version](https://img.shields.io/badge/version-77-00bcd4?style=for-the-badge)
-![Python](https://img.shields.io/badge/python-3.10%2B-9c27b1?style=for-the-badge&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.11%2B-9c27b1?style=for-the-badge&logo=python&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-only-ff9800?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-099981?style=for-the-badge)
 ![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-f23645?style=for-the-badge)
@@ -171,7 +171,7 @@ sudo apt purge turboy2
 rm -rf ~/.config/turboy2 ~/.local/share/turboy2 ~/.local/state/turboy2 ~/.cache/turboy2
 ```
 
-### 🧪 Option 2 — From source (Ubuntu 22.04+)
+### 🧪 Option 2 — From source (Ubuntu 26.04 LTS)
 
 ```bash
 git clone https://github.com/wostonbogoz/TurBoy2.git
