@@ -241,9 +241,9 @@ Criado por um desenvolvedor brasileiro com a ajuda do **[Claude Code](https://cl
 
 ## 🙏 Considerações finais
 
-Se não fosse, primeiramente, por **Deus** e pelo Seu amor, e também por Ele ter colocado a minha mãe, **LusMaria Ferreira**, na minha vida, jamais eu teria chegado até aqui. 🕊️
+**Para a glória de Deus.** 🙏
 
-Primeiramente, **obrigado, Deus**. Depois, **obrigado, mãe** — por tudo o que você é e por tudo o que fez por mim. ❤️
+Agradeço a Deus por ter colocado a minha mãe, **LusMaria Ferreira**, na minha vida. Sem eles, eu não estaria aqui realizando tudo isso. ❤️
 
 > *"Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida; ninguém vem ao Pai, senão por mim."*
 > — **João 14:6**
