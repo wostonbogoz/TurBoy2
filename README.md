@@ -239,11 +239,11 @@ Built by a Brazilian developer with the help of **[Claude Code](https://claude.c
 
 ---
 
-## 🙏 Final thoughts
+# 🙏 Final thoughts
 
-If it weren't for **God** and His love, and for **God** having placed my mother, **LusMaria Ferreira**, in my life, I would never have made it this far. 🕊️
+**To the glory of God.** 🙏
 
-First of all, **thank you, God**. Then, **thank you, Mom** — for everything you are and everything you did for me. ❤️
+I thank God for placing my mother, **LusMaria Ferreira**, in my life. Without them, I would not be here accomplishing all of this. ❤️
 
 > *"Jesus said to him, 'I am the way, and the truth, and the life. No one comes to the Father except through me.'"*
 > — **John 14:6**
