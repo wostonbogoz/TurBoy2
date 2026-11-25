@@ -30,7 +30,7 @@
 
 ## 💡 Por que eu criei
 
-Testei todos os gerenciadores de download que existem. Nenhum atendia as minhas expectativas: vinham **incompletos, difíceis de usar**, e os melhores do mercado eram **pagos — e mesmo assim não entregavam**. Então fiz o que eu queria. 💪
+Então idealizei o que eu queria — e construí junto com o Claude Code. 💪
 
 ---
 
@@ -229,9 +229,18 @@ Cole um link (vídeo, canal, playlist ou site) e aperte `Enter`. Só isso.
 - ⏳ Mesmo com o Claude Code, o TurBoy2 levou cerca de **6 meses** de correções de bugs, melhorias e novas ideias para chegar à excelência — esta é a **versão 77**.
 - ⚖️ Use o TurBoy2 para conteúdo que você tem direito de baixar e respeite os termos de cada plataforma e as leis de direitos autorais. A responsabilidade pelo que baixar é sua.
 
+## 🤝 Quem fez o quê
+
+O TurBoy2 é uma colaboração entre humano e IA, e eu quero ser transparente sobre isso:
+
+- 💡 **Eu (o desenvolvedor):** todas as **ideias** — o que o TurBoy2 deve fazer, os recursos, como o menu deve funcionar e o que corrigir ou melhorar a seguir.
+- 🤖 **Claude Code (Anthropic):** as **pesquisas** pela melhor solução para cada problema e a **construção do código**.
+
+---
+
 ## 🙏 Créditos
 
-Criado por um desenvolvedor brasileiro com a ajuda do **[Claude Code](https://claude.com/claude-code)** (Anthropic) — e movido pelo incrível trabalho open source do **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**, do **[FFmpeg](https://ffmpeg.org/)** e do **[GNU Wget](https://www.gnu.org/software/wget/)**.
+Ideias e direção de um desenvolvedor brasileiro; pesquisa e código do **[Claude Code]
 
 ## 📄 Licença
 
@@ -243,7 +252,7 @@ Criado por um desenvolvedor brasileiro com a ajuda do **[Claude Code](https://cl
 
 **Para a glória de Deus.** 🙏
 
-Agradeço a Deus por ter colocado a minha mãe, **LusMaria Ferreira**, na minha vida. Sem eles, eu não estaria aqui realizando tudo isso. ❤️
+Agradeço a Deus por ter colocado a minha mãe, **LusMaria**, na minha vida. Sem eles, eu não estaria aqui realizando tudo isso. ❤️
 
 > *"Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida; ninguém vem ao Pai, senão por mim."*
 > — **João 14:6**
