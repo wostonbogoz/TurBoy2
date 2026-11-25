@@ -30,7 +30,7 @@
 
 ## 💡 Why I built it
 
-I tried every download manager out there. None met my expectations: they were **incomplete, hard to use**, and the best ones on the market were **paid — and still didn't deliver**. So I built the one I wanted. 💪
+So I came up with the one I wanted — and built it together with Claude Code. 💪
 
 ---
 
@@ -229,9 +229,18 @@ Paste a link (video, channel, playlist or site) and press `Enter`. That's it.
 - ⏳ Even with Claude Code, TurBoy2 took about **6 months** of bug fixes, improvements and new ideas to reach excellence — this is **version 77**.
 - ⚖️ Use TurBoy2 for content you have the right to download and respect each platform's terms and copyright laws. You are responsible for what you download.
 
+## 🤝 Who did what
+
+TurBoy2 is a human + AI collaboration, and I want to be transparent about it:
+
+- 💡 **Me (the developer):** all the **ideas** — what TurBoy2 should do, the features, how the menu should work, and what to fix or improve next.
+- 🤖 **Claude Code (Anthropic):** the **research** into the best solution for each problem and the **construction of the code**.
+
+---
+
 ## 🙏 Credits
 
-Built by a Brazilian developer with the help of **[Claude Code](https://claude.com/claude-code)** (Anthropic) — and powered by the amazing open-source work of **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**, **[FFmpeg](https://ffmpeg.org/)** and **[GNU Wget](https://www.gnu.org/software/wget/)**.
+Ideas and direction by a Brazilian developer; research and code by **[Claude Code]
 
 ## 📄 License
 
@@ -243,7 +252,7 @@ Built by a Brazilian developer with the help of **[Claude Code](https://claude.c
 
 **To the glory of God.** 🙏
 
-I thank God for placing my mother, **LusMaria Ferreira**, in my life. Without them, I would not be here accomplishing all of this. ❤️
+I thank God for placing my mother, **LusMaria**, in my life. Without them, I would not be here accomplishing all of this. ❤️
 
 > *"Jesus said to him, 'I am the way, and the truth, and the life. No one comes to the Father except through me.'"*
 > — **John 14:6**
